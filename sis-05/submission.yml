@@ -5,62 +5,58 @@
 #
 #     python tests/validate_submission.py
 #
-# The validator checks shape, never quality. A green run is the floor, not the grade.
-# If you cannot run Python, fill the file by hand against the comments — a malformed
-# file costs you nothing if the content is there.
+# The validator checks shape, never quality. A green run means the file can be read and graded, not that
+# the work is good. It runs tests/check_sis.py itself, so the numbers you declare are compared
+# with a real run, and the number of checks is never typed in by hand.
 
 schema: 1
 assignment: "sis-05"            # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: Zhomartuly Zhanibek                       #  full name as in the university register
+  student_id: 24B031040                  #  e.g. 00X000000
+  group: CSCI-2208                       #  your group code, as in the timetable
+  github: thxgoosemah                      #  username only, not a URL
 
 assistant:
-  tool:                         # the assistant you worked with, e.g. ChatGPT (web), Claude Code, Bolt.new
-  model:                        # exactly as in report.md section 1, or: not displayed
+  tool: Antigravity
+  model: Gemini 4 Hydrogen (High)
 
-project:                        # exactly as in report.md section 1
-  name:                         # the project's name
-  language:                     # its main language, e.g. python, typescript, java, go
-  origin:                       # own | smart-campus | other
-  baseline_commit:              # the commit that brought the project in unchanged
+project:
+  name: Smart Campus Room Availability Checker
+  language: typescript
+  origin: smart-campus
+  baseline_commit: 7089184
 
-counts:                         # the checker prints these under --json "measured"
-  findings:                     # complete rows in report.md 5.2
-  risks:                        # rows in the register, 6.1
-  risks_confirmed:              # of those, how many are confirmed
-  exchanges:                    # complete exchanges in report.md section 11
+counts:
+  findings: 8
+  risks: 8
+  risks_confirmed: 7
+  exchanges: 3
 
 decision:
-  pattern:                      # applied | not-warranted   from report.md 4.3
-  level:                        # 0 | 1 | 2 | 3   from report.md 7.2
-  top_two: []                   # the IDs from 6.2, highest first, e.g. [R1, R3]
-  mitigated: []                 # the two IDs of 8.1 and 8.2, e.g. [R1, R3]
-  release:                      # go | conditional | no-go
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
 
-checker:                        # from your LAST run of python tests/check_sis.py
-  pass:
+checker:
+  pass: 23
   fail:
-  error:
-  commit:                       # the commit you ran it at: git rev-parse --short HEAD
-                                # (normally the commit just before you commit this file — that is fine)
-  known_fails: []               # every check still FAIL or ERROR, as in report.md 11.4, e.g. [P6]
+  error: 0
+  commit: 544d864               #update with `git rev-parse --short HEAD` after your final commit and re-run check_sis.py
+  known_fails: []
 
 review_findings:
-  # Three or more. One line each, and each one names what it is about: a risk ID (R1...),
-  # an acceptance criterion (AC1-AC5), a readiness row (1a-3d), or a file.
-  # Worthless:        "The AI found some risks that were not real"
-  # Worth everything: "R1: splitter.py line 16 evals the shares field; test_R1 failed before the fix - confirmed"
-  -
-  -
-  -
+  - "R1 (project/src/booking.ts): getBookingIssue omitted finite/integer/range checks on now; test R1 failed before the fix and passes after - confirmed"
+  - "R2 (project/src/explain.ts): isValidExplanation omitted booked/reserved/occupied/taken and 4-digit times; test R2 failed before the fix and passes after - confirmed"
+  - "R3 (project/src/lib/time.ts): parseTime rejects 24:00 and fmtTime(1440) returns 00:00, contradicting AC1 00:00-24:00 support - confirmed"
+  - "1a-3d (AGENTS.md & project/README.md): agent-readiness audit reaches Level 2 (Documented); 3a CI, 3c security safeguards, and 3d branch protection remain missing"
 
 honesty:
-  baseline_unchanged:           # yes | no   project/ at the baseline commit is the project as it was
-  review_was_read_only:         # yes | no   the Task 4 review modified nothing
-  runs_unedited:                # yes | no   every output in report.md is pasted from a real run
-  no_secrets_or_personal_data:  # yes | no   nothing real in sis-05/
-  ai_usage_disclosed:           # yes | no   AI_USAGE.md and section 11 are complete
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
