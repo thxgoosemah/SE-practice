@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Жәнібек Жомартұлы — жеке сайт</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EZZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#top" aria-label="Zhanibek Zhomartuly">ZZ</a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Мәзір</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">Мен туралы</a></li>
+          <li><a href="#education" data-i18n="nav.education">Білім</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Жобалар</a></li>
+          <li><a href="#courses" data-i18n="nav.courses">Пәндер</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Байланыс</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Құпиялылық</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru">РУС</button>
+        <button type="button" data-lang="en" lang="en">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <p class="hero-hello" data-i18n="hero.hello">Сәлем, мен</p>
+        <h1 data-i18n="hero.name">Жәнібек Жомартұлы</h1>
+        <p class="hero-role" data-i18n="hero.role"></p>
+        <a class="btn" href="#projects" data-i18n="hero.cta">Жобаларымды көру</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap">
+        <h2 data-i18n="about.title">Мен туралы</h2>
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <div class="grid two">
+          <article class="card">
+            <h3 data-i18n="about.interests.title"></h3>
+            <p data-i18n="about.interests"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="about.plans.title"></h3>
+            <p data-i18n="about.plans"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section alt">
+      <div class="wrap">
+        <h2 data-i18n="edu.title">Білім</h2>
+        <ol class="timeline">
+          <li>
+            <h3 data-i18n="edu.uni"></h3>
+            <p data-i18n="edu.school"></p>
+            <p data-i18n="edu.major"></p>
+            <p class="muted" data-i18n="edu.year"></p>
+          </li>
+          <li data-optional="edu.highschool">
+            <h3 data-i18n="edu.highschool.title"></h3>
+            <p data-i18n="edu.highschool"></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2 data-i18n="proj.title">Жобалар</h2>
+        <div class="grid">
+          <article class="card">
+            <h3 data-i18n="proj.juz40.title"></h3>
+            <p data-i18n="proj.juz40.text"></p>
+            <a href="https://juz40-edu.kz" target="_blank" rel="noopener noreferrer" data-i18n="proj.visit">Сайтқа өту</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="proj.juzderek.title"></h3>
+            <p data-i18n="proj.juzderek.text"></p>
+            <a href="https://juzderek.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="proj.visit">Сайтқа өту</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="proj.unreal.title"></h3>
+            <p data-i18n="proj.unreal.text"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="proj.site.title"></h3>
+            <p data-i18n="proj.site.text"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="section alt">
+      <div class="wrap">
+        <h2 data-i18n="courses.title">Оқу портфолиосы</h2>
+        <div class="grid">
+          <article class="card"><h3 data-i18n="courses.ai.title"></h3><p data-i18n="courses.ai.text"></p></article>
+          <article class="card"><h3 data-i18n="courses.ee.title"></h3><p data-i18n="courses.ee.text"></p></article>
+          <article class="card"><h3 data-i18n="courses.game.title"></h3><p data-i18n="courses.game.text"></p></article>
+          <article class="card"><h3 data-i18n="courses.phil.title"></h3><p data-i18n="courses.phil.text"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap narrow">
+        <h2 data-i18n="contact.title">Байланыс</h2>
+        <p data-i18n="contact.intro"></p>
+
+        <form id="contact-form" class="form" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="contact.name">Атыңыз</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+            <p class="error" id="e-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="contact.email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-email">
+            <p class="error" id="e-email" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-message" data-i18n="contact.message">Хабарлама</label>
+            <textarea id="f-message" name="message" rows="5" required maxlength="2000" aria-describedby="e-message"></textarea>
+            <p class="error" id="e-message" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit" data-i18n="contact.send">Жіберу</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="contact-links">
+          <p data-i18n="contact.links"></p>
+          <ul id="contact-links-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section alt">
+      <div class="wrap narrow">
+        <h2 data-i18n="privacy.title">Құпиялылық</h2>
+        <p data-i18n="privacy.text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p data-i18n="footer"></p></div>
+  </footer>
+
+  <noscript><p class="noscript">JavaScript is off: the texts below are shown in Kazakh only. / JavaScript өшірулі.</p></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
