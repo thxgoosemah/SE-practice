@@ -1,0 +1,63 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Zhomartuly Zhanibek"   # as in the university register
+  student_id: "24B031040"                   # never published; leave empty here
+  group: "CSCI-2208"                     # TODO: YOUR group code, as in the timetable
+  github: "thxgoosemah"                    # TODO: YOUR GitHub username only, not a URL
+
+assistant:
+  tool: "Claude"
+  model: "Claude Opus 5.5"      # exactly as in report.md section 1
+
+site:                           # exactly as in report.md section 9.1
+  url: "https://zhanibek-portfolio.free.nf"
+  final_commit: TODO            # git rev-parse --short HEAD at your final commit
+  release_tag: tsis-01-release
+  launch_date: 2026-12-12
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:                         # TODO: replace with what `python tests/check_tsis.py --json` prints under "measured"
+  functional_requirements: 6    # 8 once you fill FR-07 and FR-08
+  nonfunctional_requirements: 0
+  user_stories: 5
+  acceptance_criteria: 5
+  tests: 4
+  tests_passed: 4
+  exchanges: 0
+
+checker:                        # TODO: from your LAST run of python tests/check_tsis.py — copy the real numbers
+  pass: 0
+  fail: 0
+  error: 0
+  commit: TODO
+                                # (normally the commit just before you commit this file — that is fine)
+  known_fails: []               # TODO: every FAIL / ERROR id from that run, e.g. [L2, L10, L13, L15]
+
+review_findings:
+  # Three or more, from a REAL agentic review of YOUR site/ (report.md §8). None done yet.
+  # Worth everything: "NFR-03: site/index.html had 4 images without alt; axe flagged them, fixed in a1b2c3d - accepted"
+  []
+
+honesty:                        # TODO: answer each yourself, truthfully
+  free_plans_only:              # yes / no — did you use only free plans?
+  content_truthful:             # yes / no — is every claim on the site true?
+  no_private_data_published: yes
+  permissions_obtained:         # yes / no — JUZ40 and the JUZDEREK team agreed to be mentioned?
+  translations_reviewed:        # yes / no — did you read the kk / ru / en texts yourself?
+  runs_unedited:                # yes / no — checker and validator outputs not edited?
+  ai_usage_disclosed: yes

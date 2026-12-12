@@ -1,0 +1,62 @@
+# sis-05/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run means the file can be read and graded, not that
+# the work is good. It runs tests/check_sis.py itself, so the numbers you declare are compared
+# with a real run, and the number of checks is never typed in by hand.
+
+schema: 1
+assignment: "sis-05"            # do not edit
+
+student:
+  name: Zhomartuly Zhanibek                       #  full name as in the university register
+  student_id: 24B031040                  #  e.g. 00X000000
+  group: CSCI-2208                       #  your group code, as in the timetable
+  github: thxgoosemah                      #  username only, not a URL
+
+assistant:
+  tool: Antigravity
+  model: Gemini 4 Hydrogen (High)
+
+project:
+  name: Smart Campus Room Availability Checker
+  language: typescript
+  origin: smart-campus
+  baseline_commit: 7089184
+
+counts:
+  findings: 8
+  risks: 8
+  risks_confirmed: 7
+  exchanges: 3
+
+decision:
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 23
+  fail:
+  error: 0
+  commit: 544d864               #update with `git rev-parse --short HEAD` after your final commit and re-run check_sis.py
+  known_fails: []
+
+review_findings:
+  - "R1 (project/src/booking.ts): getBookingIssue omitted finite/integer/range checks on now; test R1 failed before the fix and passes after - confirmed"
+  - "R2 (project/src/explain.ts): isValidExplanation omitted booked/reserved/occupied/taken and 4-digit times; test R2 failed before the fix and passes after - confirmed"
+  - "R3 (project/src/lib/time.ts): parseTime rejects 24:00 and fmtTime(1440) returns 00:00, contradicting AC1 00:00-24:00 support - confirmed"
+  - "1a-3d (AGENTS.md & project/README.md): agent-readiness audit reaches Level 2 (Documented); 3a CI, 3c security safeguards, and 3d branch protection remain missing"
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
